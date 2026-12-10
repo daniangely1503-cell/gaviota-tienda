@@ -86,7 +86,10 @@
   }
 
   /* ---------- swatch de tono (colores aproximados) ---------- */
-  const RAMP = ['#f6dcc6', '#ecc8a6', '#dcae86', '#c48f64', '#a06c45', '#74482b']; // #1 → #6
+  const RAMP = ['#f6dcc6', '#ecc8a6', '#dcae86', '#c48f64', '#a06c45', '#74482b']; // base/polvo #1 → #6
+  const BLUSH = ['#f6b8c8', '#f7a27f', '#f27c6b', '#e5485f', '#c42e5e', '#8a3354']; // rubor: rosa suave, durazno, coral, fresa, frambuesa, ciruela
+  const SPECIAL = [[/juicy peach/, '#f79a78'], [/rose pout/, '#d9718c']];
+  const isBlush = p => !!p && /blush|rubor/.test(norm(p.nombre + ' ' + p.categoria));
   const NAMED = [
     [/porcel|ivory|marfil/, '#f7e3cf'], [/vainill|vanill|light|claro/, '#f1d6bb'], [/beige|nude|natural|sand|arena/, '#e2bf98'],
     [/honey|miel|golden|medium|medio/, '#d3a36e'], [/caramel|tan|toffee/, '#b97f4c'], [/bronz|bronce|almond|almendra/, '#9c6a3f'],
@@ -96,17 +99,19 @@
     [/negro|black/, '#141012'], [/blanc|white/, '#fbfbfb'], [/dorad|gold/, '#d4a63a'], [/platead|silver|plata/, '#c9c9cf'],
     [/transparent|clear|cristal|gloss/, 'linear-gradient(135deg,#fff,#f4e6ee)']
   ];
-  const swatch = t => {
-    const n = norm(t);
+  const swatch = (t, p) => {
+    const n = norm(t), ramp = isBlush(p) ? BLUSH : RAMP;
+    const sp = SPECIAL.find(([re]) => re.test(n));
+    if (sp) return { c: sp[1], k: 'Color aproximado' };
     if (!n || /^(unico|uno|universal|n\/?a|-)$/.test(n)) return { c: 'conic-gradient(var(--fucsia),var(--dorado-2),var(--rosa),var(--fucsia))', k: 'Tono único' };
     const hit = NAMED.find(([re]) => re.test(n));
     if (hit) return { c: hit[1], k: 'Color aproximado' };
     const d = n.match(/\d+/), i = d ? parseInt(d[0], 10) : 0;
-    if (i >= 1 && i <= RAMP.length) return { c: RAMP[i - 1], k: 'Color aproximado' };
+    if (i >= 1 && i <= ramp.length) return { c: ramp[i - 1], k: 'Color aproximado' };
     return { c: '', k: 'Color aproximado (tono sin vista previa)' };
   };
-  const swHTML = t => { const s = swatch(t); return '<span class="sw' + (s.c ? '' : ' sw-x') + '" title="' + s.k + '" aria-hidden="true"' + (s.c ? ' style="--sw:' + s.c + '"' : '') + '></span>'; };
-  const setSw = (el, t) => { const s = swatch(t); el.className = 'sw' + (s.c ? '' : ' sw-x'); el.title = s.k; el.style.setProperty('--sw', s.c || ''); };
+  const swHTML = (t, p) => { const s = swatch(t, p); return '<span class="sw' + (s.c ? '' : ' sw-x') + '" title="' + s.k + '" aria-hidden="true"' + (s.c ? ' style="--sw:' + s.c + '"' : '') + '></span>'; };
+  const setSw = (el, t, p) => { const s = swatch(t, p); el.className = 'sw' + (s.c ? '' : ' sw-x'); el.title = s.k; el.style.setProperty('--sw', s.c || ''); };
 
   /* ---------- render ---------- */
   const ph = p => '<div class="ph"><b>' + esc(p.marca || 'Gaviota') + '</b><span>' + esc(p.categoria || 'Maquillaje') + '</span></div>';
@@ -116,8 +121,8 @@
       ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy" decoding="async" width="400" height="400">'
       : ph(p);
     const tone = p.tonos.length > 1
-      ? '<label class="tone">' + swHTML(p.tonos[0]) + '<span class="sr-only">Tono</span><select>' + p.tonos.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>'
-      : p.tonos.length ? '<span class="tone-one">' + swHTML(p.tonos[0]) + 'Tono: ' + esc(p.tonos[0]) + '</span>' : '';
+      ? '<label class="tone">' + swHTML(p.tonos[0], p) + '<span class="sr-only">Tono</span><select>' + p.tonos.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>'
+      : p.tonos.length ? '<span class="tone-one">' + swHTML(p.tonos[0], p) + 'Tono: ' + esc(p.tonos[0]) + '</span>' : '';
     return '<article class="prod" data-id="' + esc(p.id) + '" style="--i:' + (i % 8) + '">' +
       '<div class="prod-media">' + media + (p.destacado ? '<span class="star">✦ Top</span>' : '') + '</div>' +
       '<div class="prod-body">' +
@@ -162,7 +167,7 @@
   });
   grid.addEventListener('change', e => {
     const sel = e.target.closest('.tone select'); if (!sel) return;
-    setSw(sel.parentNode.querySelector('.sw'), sel.value);
+    setSw(sel.parentNode.querySelector('.sw'), sel.value, products.find(x => x.id === sel.closest('.prod').dataset.id));
   });
   grid.addEventListener('click', e => {
     const b = e.target.closest('.add'); if (!b) return;
