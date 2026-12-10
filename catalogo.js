@@ -85,6 +85,29 @@
     marcaSel.innerHTML = '<option value="">Todas las marcas</option>' + uniq('marca').map(m => '<option>' + esc(m) + '</option>').join('');
   }
 
+  /* ---------- swatch de tono (colores aproximados) ---------- */
+  const RAMP = ['#f6dcc6', '#ecc8a6', '#dcae86', '#c48f64', '#a06c45', '#74482b']; // #1 → #6
+  const NAMED = [
+    [/porcel|ivory|marfil/, '#f7e3cf'], [/vainill|vanill|light|claro/, '#f1d6bb'], [/beige|nude|natural|sand|arena/, '#e2bf98'],
+    [/honey|miel|golden|medium|medio/, '#d3a36e'], [/caramel|tan|toffee/, '#b97f4c'], [/bronz|bronce|almond|almendra/, '#9c6a3f'],
+    [/moch|moca|cocoa|cacao|chocolat|espresso|dark|oscuro|marron|brown|cafe/, '#6b4129'],
+    [/fucsi|fuchs|magent/, '#e6177a'], [/rosa|pink|rose/, '#f08cb4'], [/coral|durazno|peach/, '#f28a72'], [/rojo|red|cereza|cherry/, '#c8102e'],
+    [/vino|wine|burgund|berry|ciruela|plum/, '#7a1f3d'], [/morado|purple|lila|lilac|violet/, '#8e5ba8'],
+    [/negro|black/, '#141012'], [/blanc|white/, '#fbfbfb'], [/dorad|gold/, '#d4a63a'], [/platead|silver|plata/, '#c9c9cf'],
+    [/transparent|clear|cristal|gloss/, 'linear-gradient(135deg,#fff,#f4e6ee)']
+  ];
+  const swatch = t => {
+    const n = norm(t);
+    if (!n || /^(unico|uno|universal|n\/?a|-)$/.test(n)) return { c: 'conic-gradient(var(--fucsia),var(--dorado-2),var(--rosa),var(--fucsia))', k: 'Tono único' };
+    const hit = NAMED.find(([re]) => re.test(n));
+    if (hit) return { c: hit[1], k: 'Color aproximado' };
+    const d = n.match(/\d+/), i = d ? parseInt(d[0], 10) : 0;
+    if (i >= 1 && i <= RAMP.length) return { c: RAMP[i - 1], k: 'Color aproximado' };
+    return { c: '', k: 'Color aproximado (tono sin vista previa)' };
+  };
+  const swHTML = t => { const s = swatch(t); return '<span class="sw' + (s.c ? '' : ' sw-x') + '" title="' + s.k + '" aria-hidden="true"' + (s.c ? ' style="--sw:' + s.c + '"' : '') + '></span>'; };
+  const setSw = (el, t) => { const s = swatch(t); el.className = 'sw' + (s.c ? '' : ' sw-x'); el.title = s.k; el.style.setProperty('--sw', s.c || ''); };
+
   /* ---------- render ---------- */
   const ph = p => '<div class="ph"><b>' + esc(p.marca || 'Gaviota') + '</b><span>' + esc(p.categoria || 'Maquillaje') + '</span></div>';
 
@@ -93,8 +116,8 @@
       ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy" decoding="async" width="400" height="400">'
       : ph(p);
     const tone = p.tonos.length > 1
-      ? '<label class="tone"><span class="sr-only">Tono</span><select>' + p.tonos.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>'
-      : p.tonos.length ? '<span class="tone-one">Tono: ' + esc(p.tonos[0]) + '</span>' : '';
+      ? '<label class="tone">' + swHTML(p.tonos[0]) + '<span class="sr-only">Tono</span><select>' + p.tonos.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>'
+      : p.tonos.length ? '<span class="tone-one">' + swHTML(p.tonos[0]) + 'Tono: ' + esc(p.tonos[0]) + '</span>' : '';
     return '<article class="prod" data-id="' + esc(p.id) + '" style="--i:' + (i % 8) + '">' +
       '<div class="prod-media">' + media + (p.destacado ? '<span class="star">✦ Top</span>' : '') + '</div>' +
       '<div class="prod-body">' +
@@ -136,6 +159,10 @@
     q.value = ''; marcaSel.value = ''; cat = '';
     chips.querySelectorAll('.fchip').forEach((x, i) => x.classList.toggle('on', i === 0));
     render();
+  });
+  grid.addEventListener('change', e => {
+    const sel = e.target.closest('.tone select'); if (!sel) return;
+    setSw(sel.parentNode.querySelector('.sw'), sel.value);
   });
   grid.addEventListener('click', e => {
     const b = e.target.closest('.add'); if (!b) return;
