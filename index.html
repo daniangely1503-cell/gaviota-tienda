@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaviota | Tienda de Maquillaje · Navidad</title>
+<meta name="description" content="Gaviota, tienda de maquillaje online en Maracay y Palo Negro, Aragua. Envíos a nivel nacional.">
+<meta name="theme-color" content="#e6177a">
+<link rel="icon" href="./assets/gaviota/logo-gaviota-navidad.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div class="snow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="brand"><img src="./assets/gaviota/logo-gaviota-navidad.jpeg" alt="" class="logo">GAVIOTA</a>
+  <nav class="nav-links">
+    <a href="#esencia">Esencia</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#ubicacion">Envíos</a>
+    <a href="#pagos">Pagos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="nav-act">
+    <a class="btn btn-fucsia btn-sm" href="https://wa.me/584243661496?text=Hola%20Gaviota%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="cart-btn" id="cart-open" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Zm3 0V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="cart-count" id="cart-count" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <span class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips reveal">
+        <span class="chip">🎄 Edición Navidad</span>
+        <span class="chip">📍 Maracay · Palo Negro</span>
+        <span class="chip">📦 Envíos nacionales</span>
+      </div>
+      <h1 class="reveal d1"><span class="sr-only">GAVIOTA Maquillaje · </span><span class="script">Brilla esta Navidad</span></h1>
+      <p class="reveal d2">Maquillaje y mucho más, desde Aragua para toda Venezuela. Encuentra el detalle perfecto para regalar (o regalarte) y te lo hacemos llegar.</p>
+      <div class="btns reveal d3">
+        <a class="btn btn-fucsia" href="https://wa.me/584243661496?text=Hola%20Gaviota%2C%20quiero%20hacer%20un%20pedido%20navide%C3%B1o" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn btn-line" href="#esencia">Conócenos</a>
+      </div>
+    </div>
+    <div class="reveal d2 logo-wrap">
+      <span class="ring" aria-hidden="true"></span>
+      <img class="hero-logo float" src="./assets/gaviota/logo-gaviota-navidad.jpeg" alt="Logo de Gaviota Maquillaje con gorrito navideño" width="1008" height="1043">
+      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✧</span>
+    </div>
+  </div>
+  <span class="scroll-hint">Desliza ↓</span>
+</section>
+
+<!-- ESENCIA / HISTORIA -->
+<section class="historia" id="esencia">
+  <div class="wrap split rev">
+    <div class="mosaic reveal" role="img" aria-label="Productos de maquillaje de Gaviota"><span class="bow" aria-hidden="true">🎀</span></div>
+    <div>
+      <span class="tag reveal">Nuestra esencia</span>
+      <h2 class="reveal d1">Un emprendimiento hecho con <span class="script">amor</span></h2>
+      <p class="reveal d2">Gaviota nace como un emprendimiento en Maracay: una tienda online de maquillaje y más, pensada para que encuentres tus básicos y tus caprichos de belleza sin complicaciones.</p>
+      <p class="reveal d2">Traemos nuevos ingresos con frecuencia y te atendemos de forma cercana, directo por WhatsApp, estés en Aragua o en cualquier parte del país.</p>
+      <div class="valores">
+        <div class="valor reveal d1"><b>Tienda online</b><span>Pide desde donde estés</span></div>
+        <div class="valor reveal d2"><b>Atención cercana</b><span>Te asesoramos por WhatsApp</span></div>
+        <div class="valor reveal d3"><b>Nuevos ingresos</b><span>Novedades constantes</span></div>
+      </div>
+      <span class="hashtag reveal">#TeamGaviota 💋</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="catalogo" id="catalogo">
+  <div class="wrap">
+    <span class="tag reveal">Catálogo</span>
+    <h2 class="reveal d1">Regalos que <span class="script">enamoran</span></h2>
+    <div class="cat-tools reveal d2">
+      <label class="search"><span class="sr-only">Buscar productos</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="cat-q" type="search" placeholder="Busca labial, base, marca, tono…" autocomplete="off">
+      </label>
+      <select id="cat-marca" aria-label="Filtrar por marca"><option value="">Todas las marcas</option></select>
+      <button type="button" class="cat-reset" id="cat-reset">Limpiar</button>
+    </div>
+    <div class="fchips reveal d2" id="cat-chips" role="group" aria-label="Categorías"></div>
+    <p class="cat-info" id="cat-info" aria-live="polite"></p>
+    <div class="cat-grid" id="cat-grid"></div>
+  </div>
+</section>
+
+<!-- UBICACIÓN Y ENVÍOS -->
+<section class="ubicacion" id="ubicacion">
+  <div class="wrap">
+    <span class="tag reveal">Encuéntranos y envíos</span>
+    <h2 class="reveal d1">Desde Aragua <span class="script">para toda Venezuela</span></h2>
+    <div class="cards">
+      <article class="card reveal d1">
+        <div class="ico">📍</div>
+        <h3>Tienda Online</h3>
+        <p>Maracay - Palo Negro. Coordina tu pedido por WhatsApp.</p>
+      </article>
+      <article class="card reveal d2">
+        <div class="ico">🤝</div>
+        <h3>Entregas Personales <span class="badge">Sin costo</span></h3>
+        <ul class="puntos">
+          <li>IPSFA</li><li>Parque Aragua</li><li>San Jacinto</li><li>C.C. Los Aviadores</li><li>Encrucijada</li><li>Palo Negro Centro</li>
+        </ul>
+      </article>
+      <article class="card reveal d3">
+        <div class="ico">🛵</div>
+        <h3>Delivery</h3>
+        <p>Disponible con costo adicional.</p>
+      </article>
+      <article class="card gold reveal d3">
+        <div class="ico">📦</div>
+        <h3>Envíos a nivel nacional</h3>
+        <p><b>Zoom</b> · Cobro a destino.</p>
+      </article>
+    </div>
+    <div class="map reveal">
+      <iframe src="https://www.google.com/maps?q=Palo+Negro,+Aragua,+Venezuela&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Palo Negro, Aragua"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODOS DE PAGO -->
+<section class="pagos" id="pagos">
+  <div class="wrap">
+    <span class="tag reveal">Métodos de pago</span>
+    <h2 class="reveal d1">Paga como <span class="script">prefieras</span></h2>
+    <div class="pay-grid">
+      <div class="pay reveal d1"><span class="ico">💵</span><b>Efectivo</b><span>Bs o $</span></div>
+      <div class="pay reveal d2"><span class="ico">📱</span><b>Pago Móvil</b></div>
+      <div class="pay reveal d2"><span class="ico">🪙</span><b>Binance</b></div>
+      <div class="pay reveal d3"><span class="ico">💳</span><b>PayPal y Zinli</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <span class="script reveal">¿Lista para brillar estas fiestas?</span>
+    <h2 class="reveal d1">Haz tu pedido hoy</h2>
+    <p class="reveal d2">Escríbenos por WhatsApp y únete a nuestro canal para enterarte primero de novedades y nuevos ingresos.</p>
+    <div class="btns reveal d3">
+      <a class="btn btn-gold" href="https://wa.me/584243661496?text=Hola%20Gaviota%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-line" href="https://whatsapp.com/channel/0029VbCssPw5K3zct4gZs430" target="_blank" rel="noopener">Unirme al canal</a>
+    </div>
+    <a class="phone-num reveal" href="tel:+584243661496">0424-366.14.96</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="script">Feliz Navidad</span>
+  © <span id="y"></span> Gaviota · Tienda de Maquillaje · Maracay | Palo Negro, Aragua ·
+  <a href="https://www.instagram.com/gaviota.mcy/" target="_blank" rel="noopener">@gaviota.mcy</a>
+</footer>
+
+<a class="wa-float" href="https://wa.me/584243661496" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">Tu <span class="script">carrito</span></h2>
+    <button type="button" class="cart-x" id="cart-close" aria-label="Cerrar carrito">×</button>
+  </div>
+  <ul class="cart-list" id="cart-list"></ul>
+  <div class="cart-foot">
+    <div class="cart-total"><span id="cart-units">0 productos</span><b id="cart-total">$0.00</b></div>
+    <p class="cart-note">Subtotal aproximado. Te confirmamos disponibilidad, envío y total en $ o Bs por WhatsApp.</p>
+    <div class="cart-actions">
+      <button type="button" class="cart-clear" id="cart-clear">Vaciar</button>
+      <a class="btn btn-fucsia" id="cart-send" href="https://wa.me/584243661496" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="./catalogo.js" defer></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Copos suaves
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const s=document.querySelector('.snow'),n=innerWidth<600?14:26,ic=['❄','✦','❅','•'];
+  for(let i=0;i<n;i++){const f=document.createElement('i');f.textContent=ic[i%4];
+    f.style.cssText=`left:${Math.random()*100}%;font-size:${.5+Math.random()*.9}rem;animation-duration:${10+Math.random()*12}s;animation-delay:-${Math.random()*20}s;opacity:${.35+Math.random()*.45}`;
+    s.appendChild(f)}
+}
+</script>
+</body>
+</html>
