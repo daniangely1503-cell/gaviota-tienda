@@ -167,7 +167,7 @@ footer a{color:var(--rosa)}
 .tone-one{display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:rgba(20,16,18,.7)}
 .sw{flex:none;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--sw,var(--rosa-2));border:2px solid var(--blanco);box-shadow:0 0 0 1px var(--dorado),0 .15rem .4rem rgba(230,23,122,.2);transition:background .25s,transform .25s}
 .tone:focus-within .sw{transform:scale(1.12)}
-.sw-x{background:repeating-linear-gradient(45deg,var(--rosa-2) 0 .2rem,#e9dfe3 .2rem .4rem);box-shadow:0 0 0 1px #bfb3b8}
+.sw-x{display:none}
 .prod-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;padding-top:.4rem}
 .prod-foot b{font-family:Fredoka;font-size:1.15rem;color:var(--fucsia-2)}
 .add{font:inherit;font-size:.78rem;font-weight:600;border:0;border-radius:999px;padding:.5rem .85rem;background:linear-gradient(135deg,var(--fucsia),var(--fucsia-2));color:var(--blanco);cursor:pointer;transition:transform .2s,background .3s}

@@ -69,6 +69,13 @@
         id: p.id || p.nombre, nombre: p.nombre, categoria: p.categoria, marca: p.marca,
         tonos: tones(p.tono), precio: price(p.precio), destacado: yes(p.destacado), imagen: img(p.imagen)
       }));
+      // Asignación automática de color a cada tono (producto → marca → general → neutro)
+      const sinColor = [];
+      products.forEach(p => {
+        p.sw = Object.fromEntries(p.tonos.map(t => [t, swatch(t, p)]));
+        p.tonos.forEach(t => { if (!p.sw[t].c) sinColor.push(p.nombre + ' → ' + t); });
+      });
+      if (sinColor.length) console.info('[Catálogo] Tonos sin color registrado (se muestran neutros):', sinColor);
       console.info('[Catálogo] Filas:', rows.length, '· disponibles:', products.length, '· destacados:', products.filter(p => p.destacado).length);
       buildFilters();
       render();
@@ -85,33 +92,46 @@
     marcaSel.innerHTML = '<option value="">Todas las marcas</option>' + uniq('marca').map(m => '<option>' + esc(m) + '</option>').join('');
   }
 
-  /* ---------- swatch de tono (colores aproximados) ---------- */
-  const RAMP = ['#f6dcc6', '#ecc8a6', '#dcae86', '#c48f64', '#a06c45', '#74482b']; // base/polvo #1 → #6
-  const BLUSH = ['#f6b8c8', '#f7a27f', '#f27c6b', '#e5485f', '#c42e5e', '#8a3354']; // rubor: rosa suave, durazno, coral, fresa, frambuesa, ciruela
-  const SPECIAL = [[/juicy peach/, '#f79a78'], [/rose pout/, '#d9718c']];
-  const isBlush = p => !!p && /blush|rubor/.test(norm(p.nombre + ' ' + p.categoria));
-  const NAMED = [
-    [/porcel|ivory|marfil/, '#f7e3cf'], [/vainill|vanill|light|claro/, '#f1d6bb'], [/beige|nude|natural|sand|arena/, '#e2bf98'],
-    [/honey|miel|golden|medium|medio/, '#d3a36e'], [/caramel|tan|toffee/, '#b97f4c'], [/bronz|bronce|almond|almendra/, '#9c6a3f'],
-    [/moch|moca|cocoa|cacao|chocolat|espresso|dark|oscuro|marron|brown|cafe/, '#6b4129'],
-    [/fucsi|fuchs|magent/, '#e6177a'], [/rosa|pink|rose/, '#f08cb4'], [/coral|durazno|peach/, '#f28a72'], [/rojo|red|cereza|cherry/, '#c8102e'],
-    [/vino|wine|burgund|berry|ciruela|plum/, '#7a1f3d'], [/morado|purple|lila|lilac|violet/, '#8e5ba8'],
-    [/negro|black/, '#141012'], [/blanc|white/, '#fbfbfb'], [/dorad|gold/, '#d4a63a'], [/platead|silver|plata/, '#c9c9cf'],
-    [/transparent|clear|cristal|gloss/, 'linear-gradient(135deg,#fff,#f4e6ee)']
-  ];
-  const swatch = (t, p) => {
-    const n = norm(t), ramp = isBlush(p) ? BLUSH : RAMP;
-    const sp = SPECIAL.find(([re]) => re.test(n));
-    if (sp) return { c: sp[1], k: 'Color aproximado' };
-    if (!n || /^(unico|uno|universal|n\/?a|-)$/.test(n)) return { c: 'conic-gradient(var(--fucsia),var(--dorado-2),var(--rosa),var(--fucsia))', k: 'Tono único' };
-    const hit = NAMED.find(([re]) => re.test(n));
-    if (hit) return { c: hit[1], k: 'Color aproximado' };
-    const d = n.match(/\d+/), i = d ? parseInt(d[0], 10) : 0;
-    if (i >= 1 && i <= ramp.length) return { c: ramp[i - 1], k: 'Color aproximado' };
-    return { c: '', k: 'Color aproximado (tono sin vista previa)' };
+  /* ---------- colores de tonos (diccionario editable) ----------
+     Gaby solo escribe los tonos en la columna "tono" del Sheet, separados por comas.
+     Aquí se guardan los HEX de los tonos YA conocidos. Para añadir uno nuevo:
+       'Nombre del producto (tal cual en el Sheet)': { 'Tono': '#HEX', ... }
+     · Mayúsculas, tildes, "#", "Tono" y ceros a la izquierda dan igual ("#2" = "2" = "Tono 02").
+     · La clave puede ser el nombre del producto, "Marca Producto" o solo la Marca (vale para toda la marca).
+     · Orden automático: 1) TONOS del producto/marca · 2) TONOS_GENERALES · 3) respaldo neutro.
+     · Un tono que no esté en ninguno se muestra solo con su nombre, sin círculo de color (nunca se inventa). */
+  const TONOS = {
+    'Polvo Suelto Premium': { '#1': '#f6dcc6', '#2': '#ecc8a6', '#3': '#dcae86', '#4': '#c48f64', '#5': '#a06c45' },
+    'Compacto Sport':       { '#2': '#ecc8a6', '#3': '#dcae86', '#4': '#c48f64' },
+    'Cream Blush':          { '#1': '#f6b8c8', '#2': '#f7a27f', '#3': '#f27c6b', '#4': '#e5485f', '#5': '#c42e5e', '#6': '#8a3354' },
+    'Corrector Liquido':    { 'Ivory': '#f7e3cf', 'Beige': '#e2bf98', 'Honey': '#d3a36e', 'Carmel': '#b97f4c' },
+    'Jelly Glaze':          { 'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c' }
   };
-  const swHTML = (t, p) => { const s = swatch(t, p); return '<span class="sw' + (s.c ? '' : ' sw-x') + '" title="' + s.k + '" aria-hidden="true"' + (s.c ? ' style="--sw:' + s.c + '"' : '') + '></span>'; };
-  const setSw = (el, t, p) => { const s = swatch(t, p); el.className = 'sw' + (s.c ? '' : ' sw-x'); el.title = s.k; el.style.setProperty('--sw', s.c || ''); };
+  /* Tonos con NOMBRE ya conocidos del catálogo, válidos para cualquier producto que use ese nombre.
+     Los números (#1, #2…) NO van aquí: cada producto tiene su propia escala. */
+  const TONOS_GENERALES = {
+    'Ivory': '#f7e3cf', 'Beige': '#e2bf98', 'Honey': '#d3a36e', 'Carmel': '#b97f4c',
+    'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c'
+  };
+  const txtKey = s => norm(s).replace(/\s+/g, ' ');
+  const toneKey = t => txtKey(t).replace(/^(?:tonos?|tone|n[°º.]?|no\.)\s*(?=#?\s*\d)/, '').replace(/#/g, '').trim().replace(/^0+(?=\d)/, '');
+  const mapTonos = m => Object.fromEntries(Object.entries(m).map(([t, c]) => [toneKey(t), c]));
+  const DICT = Object.fromEntries(Object.entries(TONOS).map(([k, m]) => [txtKey(k), mapTonos(m)]));
+  const GENERAL = mapTonos(TONOS_GENERALES);
+  const swatch = (t, p) => {
+    const k = toneKey(t);
+    if (!k || /^(unico|uno|universal|n\/?a|-)$/.test(k)) return { c: 'conic-gradient(var(--fucsia),var(--dorado-2),var(--rosa),var(--fucsia))', k: 'Tono único' };
+    // 1) producto / marca exactos
+    const claves = p ? [p.marca + ' ' + p.nombre, p.nombre, p.id, p.marca].filter(Boolean).map(txtKey) : [];
+    let c = null;
+    for (const ck of claves) if (DICT[ck] && DICT[ck][k]) { c = DICT[ck][k]; break; }
+    // 2) diccionario general · 3) respaldo neutro (sin color)
+    c = c || GENERAL[k];
+    return c ? { c, k: 'Tono ' + t } : { c: '', k: '' };
+  };
+  const swOf = (t, p) => (p && p.sw && p.sw[t]) || swatch(t, p);
+  const swHTML = (t, p) => { const s = swOf(t, p); return '<span class="sw' + (s.c ? '' : ' sw-x') + '"' + (s.k ? ' title="' + esc(s.k) + '"' : '') + ' aria-hidden="true"' + (s.c ? ' style="--sw:' + s.c + '"' : '') + '></span>'; };
+  const setSw = (el, t, p) => { const s = swOf(t, p); el.className = 'sw' + (s.c ? '' : ' sw-x'); el.title = s.k; el.style.setProperty('--sw', s.c || ''); };
 
   /* ---------- render ---------- */
   const ph = p => '<div class="ph"><b>' + esc(p.marca || 'Gaviota') + '</b><span>' + esc(p.categoria || 'Maquillaje') + '</span></div>';
