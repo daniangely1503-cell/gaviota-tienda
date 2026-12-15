@@ -168,6 +168,11 @@ footer a{color:var(--rosa)}
 .sw{flex:none;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--sw,var(--rosa-2));border:2px solid var(--blanco);box-shadow:0 0 0 1px var(--dorado),0 .15rem .4rem rgba(230,23,122,.2);transition:background .25s,transform .25s}
 .tone:focus-within .sw{transform:scale(1.12)}
 .sw-x{display:none}
+.sw-row{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem .1rem}
+.sw-dot{flex:none;width:1.35rem;height:1.35rem;padding:0;border-radius:50%;background:var(--sw);border:2px solid var(--blanco);box-shadow:0 0 0 1px rgba(212,166,58,.7);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sw-dot:hover{transform:scale(1.15)}
+.sw-dot.on{box-shadow:0 0 0 2px var(--fucsia)}
+.sw-dot:focus-visible{outline:2px solid var(--fucsia);outline-offset:2px}
 .prod-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;padding-top:.4rem}
 .prod-foot b{font-family:Fredoka;font-size:1.15rem;color:var(--fucsia-2)}
 .add{font:inherit;font-size:.78rem;font-weight:600;border:0;border-radius:999px;padding:.5rem .85rem;background:linear-gradient(135deg,var(--fucsia),var(--fucsia-2));color:var(--blanco);cursor:pointer;transition:transform .2s,background .3s}

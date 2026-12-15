@@ -104,13 +104,26 @@
     'Polvo Suelto Premium': { '#1': '#f6dcc6', '#2': '#ecc8a6', '#3': '#dcae86', '#4': '#c48f64', '#5': '#a06c45' },
     'Compacto Sport':       { '#2': '#ecc8a6', '#3': '#dcae86', '#4': '#c48f64' },
     'Cream Blush':          { '#1': '#f6b8c8', '#2': '#f7a27f', '#3': '#f27c6b', '#4': '#e5485f', '#5': '#c42e5e', '#6': '#8a3354' },
-    'Corrector Liquido':    { 'Ivory': '#f7e3cf', 'Beige': '#e2bf98', 'Honey': '#d3a36e', 'Carmel': '#b97f4c' },
-    'Jelly Glaze':          { 'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c' }
+    'Jelly Glaze':          { 'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c' },
+    /* ↓ Colores tomados de las cartas de tonos de la carpeta tonos-gaviota/ (muestreo de píxeles) */
+    'Corrector Liquido':    { 'Honey': '#e1c9b1', 'Beige': '#d9b792', 'Ivory': '#c29f83', 'Carmel': '#c3966d' },        // Correctores en el orden honey, beige, ivory, carmel.jpeg
+    'Base Matte':           { '#1': '#dfc4b1', '#2': '#e1cdb2', '#3': '#dbb797', '#4': '#e8caa4', '#5': '#d2b597', '#6': '#cfa380', '#7': '#80593c' }, // based matte tonos.jpeg
+    'Base Velvet Touch':    { '#1': '#f5bc99', '#2': '#e3a67a', '#3': '#e4a57c', '#4': '#b27644', '#5': '#d8ab81', '#6': '#bb884f', '#7': '#dda06a', '#8': '#7b5733' }, // base velvet dolce tonos.jpeg
+    'Blush Mamol':          { 'Picante': '#dd8d98', 'Toffe': '#e39d84' },                                             // Blush marmol dolce ….jpeg
+    'Compacto Doble Funcion Salome': { '#1': '#cf9f6e', '#2': '#ba8f5e', '#3': '#c79455', '#4': '#c7915d', '#5': '#cf9f6c', '#6': '#b98152', '#7': '#a17550' }, // compacto doble salome tonos.jpeg
+    'Drops Tint Max Gloe':  { '#1': '#d2323c', '#2': '#da324c', '#3': '#c81324', '#4': '#b42d45', '#5': '#a12b2d', '#6': '#9f1626' }, // drops tint max glow.jpeg
+    'Labial Liquido Glos Hidratante': { '#11': '#ca4f2a', '#12': '#b20b18' },                                      // glos anyeluz 11 y 12.jpeg
+    'Lip Glos Con Color':   { 'D3': '#f4b9a7' },                                                                      // TONO D3 lip glos con color dolce bella.jpeg
+    'Labial Kissing':       { '#1': '#994332', '#2': '#b05445', '#3': '#87473d', '#4': '#d75054', '#5': '#bc453d', '#6': '#5e2129' }, // tonos labial kissing aria.jpeg
+    'Lip Oil Glos Salome':  { '#1': '#f7f5f0', '#2': '#c39682', '#3': '#e89694', '#4': '#9d5961', '#5': '#7a495f', '#6': '#753336' }  // Tonos lip oil glos salome.jpeg
   };
+  // Alias por si se corrige la ortografía del nombre en el Sheet
+  TONOS['Blush Marmol'] = TONOS['Blush Mamol'];
+  TONOS['Drops Tint Max Glow'] = TONOS['Drops Tint Max Gloe'];
   /* Tonos con NOMBRE ya conocidos del catálogo, válidos para cualquier producto que use ese nombre.
      Los números (#1, #2…) NO van aquí: cada producto tiene su propia escala. */
   const TONOS_GENERALES = {
-    'Ivory': '#f7e3cf', 'Beige': '#e2bf98', 'Honey': '#d3a36e', 'Carmel': '#b97f4c',
+    'Honey': '#e1c9b1', 'Beige': '#d9b792', 'Ivory': '#c29f83', 'Carmel': '#c3966d',
     'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c'
   };
   const txtKey = s => norm(s).replace(/\s+/g, ' ');
@@ -132,6 +145,17 @@
   const swOf = (t, p) => (p && p.sw && p.sw[t]) || swatch(t, p);
   const swHTML = (t, p) => { const s = swOf(t, p); return '<span class="sw' + (s.c ? '' : ' sw-x') + '"' + (s.k ? ' title="' + esc(s.k) + '"' : '') + ' aria-hidden="true"' + (s.c ? ' style="--sw:' + s.c + '"' : '') + '></span>'; };
   const setSw = (el, t, p) => { const s = swOf(t, p); el.className = 'sw' + (s.c ? '' : ' sw-x'); el.title = s.k; el.style.setProperty('--sw', s.c || ''); };
+  // Fila de bolitas: solo los tonos con color conocido (los demás siguen disponibles en el desplegable)
+  const swRow = p => {
+    const dots = p.tonos.filter(t => swOf(t, p).c).map(t =>
+      '<button type="button" class="sw-dot' + (t === p.tonos[0] ? ' on' : '') + '" data-t="' + esc(t) + '" title="' + esc(t) + '" aria-label="Tono ' + esc(t) + '" aria-pressed="' + (t === p.tonos[0]) + '" style="--sw:' + swOf(t, p).c + '"></button>');
+    return dots.length ? '<div class="sw-row" role="group" aria-label="Tonos disponibles">' + dots.join('') + '</div>' : '';
+  };
+  function pickTone(el, t) {
+    const p = products.find(x => x.id === el.dataset.id), sel = el.querySelector('.tone select');
+    if (sel) { sel.value = t; setSw(sel.parentNode.querySelector('.sw'), t, p); }
+    el.querySelectorAll('.sw-dot').forEach(d => { const on = d.dataset.t === t; d.classList.toggle('on', on); d.setAttribute('aria-pressed', on); });
+  }
 
   /* ---------- render ---------- */
   const ph = p => '<div class="ph"><b>' + esc(p.marca || 'Gaviota') + '</b><span>' + esc(p.categoria || 'Maquillaje') + '</span></div>';
@@ -141,7 +165,7 @@
       ? '<img src="' + esc(p.imagen) + '" alt="' + esc(p.nombre) + '" loading="lazy" decoding="async" width="400" height="400">'
       : ph(p);
     const tone = p.tonos.length > 1
-      ? '<label class="tone">' + swHTML(p.tonos[0], p) + '<span class="sr-only">Tono</span><select>' + p.tonos.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>'
+      ? '<label class="tone">' + swHTML(p.tonos[0], p) + '<span class="sr-only">Tono</span><select>' + p.tonos.map(t => '<option>' + esc(t) + '</option>').join('') + '</select></label>' + swRow(p)
       : p.tonos.length ? '<span class="tone-one">' + swHTML(p.tonos[0], p) + 'Tono: ' + esc(p.tonos[0]) + '</span>' : '';
     return '<article class="prod" data-id="' + esc(p.id) + '" style="--i:' + (i % 8) + '">' +
       '<div class="prod-media">' + media + (p.destacado ? '<span class="star">✦ Top</span>' : '') + '</div>' +
@@ -187,9 +211,10 @@
   });
   grid.addEventListener('change', e => {
     const sel = e.target.closest('.tone select'); if (!sel) return;
-    setSw(sel.parentNode.querySelector('.sw'), sel.value, products.find(x => x.id === sel.closest('.prod').dataset.id));
+    pickTone(sel.closest('.prod'), sel.value);
   });
   grid.addEventListener('click', e => {
+    const d = e.target.closest('.sw-dot'); if (d) { pickTone(d.closest('.prod'), d.dataset.t); return; }
     const b = e.target.closest('.add'); if (!b) return;
     const el = b.closest('.prod'), p = products.find(x => x.id === el.dataset.id);
     const sel = el.querySelector('select');
