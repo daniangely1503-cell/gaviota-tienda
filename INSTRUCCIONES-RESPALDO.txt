@@ -1,0 +1,21 @@
+RESPALDO DEL SITIO WEB DE GAVIOTA
+=================================
+
+Este ZIP es una copia de respaldo de la web de Gaviota (tienda de maquillaje).
+
+Contenido:
+- index.html ........ página principal
+- styles.css ........ estilos (tema navideño: fucsia, rosa, negro, blanco y dorado)
+- catalogo.js ....... catálogo, colores de tono y carrito
+- assets/gaviota/ ... logo e imágenes
+
+Cómo funciona:
+- Catálogo en vivo: los productos se cargan desde una hoja de Google Sheets
+  (la URL está en catalogo.js, constante CSV). Para cambiar productos, precios,
+  tonos o disponibilidad, edita la hoja; no hace falta tocar el código.
+- Carrito: el pedido se envía por WhatsApp al 0424-3661496 (+58 424 3661496).
+
+Para restaurar:
+1. Descomprime el ZIP.
+2. Abre index.html en el navegador, o súbelo a tu hosting (GitHub Pages, Netlify, etc.).
+3. Se necesita conexión a internet para que cargue el catálogo desde Google Sheets.
