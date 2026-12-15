@@ -124,7 +124,10 @@
      Los números (#1, #2…) NO van aquí: cada producto tiene su propia escala. */
   const TONOS_GENERALES = {
     'Honey': '#e1c9b1', 'Beige': '#d9b792', 'Ivory': '#c29f83', 'Carmel': '#c3966d',
-    'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c'
+    'Juicy Peach': '#f79a78', 'Rose Pout': '#d9718c',
+    // Colores básicos (respaldo cuando el producto no tiene carta en tonos-gaviota/). Tildes y mayúsculas dan igual: "Marrón" = "marron"
+    'Rojo': '#c8102e', 'Marron': '#6b4226', 'Negro': '#1a1a1a',
+    'Blanco': '#f7f5f0', 'Rosado': '#f4a7c0'
   };
   const txtKey = s => norm(s).replace(/\s+/g, ' ');
   const toneKey = t => txtKey(t).replace(/^(?:tonos?|tone|n[°º.]?|no\.)\s*(?=#?\s*\d)/, '').replace(/#/g, '').trim().replace(/^0+(?=\d)/, '');
@@ -178,11 +181,13 @@
   }
 
   function render() {
-    const term = norm(q.value), marca = marcaSel.value;
+    // Búsqueda: texto plano, máx. 80 caracteres, espacios colapsados; nunca se inserta como HTML
+    const term = norm(String(q.value || '').slice(0, 80)).replace(/\s+/g, ' '), marca = marcaSel.value;
     const browsing = term || cat || marca;
+    // Solo campos públicos del catálogo: nombre, marca, categoría y tonos
     const res = browsing
       ? products.filter(p => (!cat || p.categoria === cat) && (!marca || p.marca === marca) &&
-          (!term || norm([p.nombre, p.marca, p.categoria, p.tonos.join(' ')].join(' ')).includes(term)))
+          (!term || norm([p.nombre, p.marca, p.categoria, p.tonos.join(' ')].join(' ')).replace(/\s+/g, ' ').includes(term)))
       : products.filter(p => p.destacado);
     grid.innerHTML = res.map(card).join('');
     grid.querySelectorAll('.prod img').forEach(im => im.addEventListener('error', () => {
